@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حُلا ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:black;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* قلوب */
+.heart{
+    position: fixed;
+    color:#ff2e63;
+    font-size:20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    0%{transform: translateY(-10vh); opacity:1;}
+    100%{transform: translateY(110vh); opacity:0;}
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    margin-top:150px;
+}
+
+h1{
+    font-size:70px;
+    color:#ff2e63;
+    text-shadow:0 0 20px #ff2e63;
+}
+
+button{
+    margin-top:40px;
+    padding:18px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:20px;
+    background:#ff2e63;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff2e63;
+}
+
+button:hover{
+    background:#ff004c;
+}
+
+/* رسالة */
+.message{
+    margin-top:40px;
+    font-size:26px;
+    display:none;
+    line-height:2;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>حُلا ❤️</h1>
+    <button onclick="showLove()">اضغطي هنا</button>
+
+    <div class="message" id="msg">
+        يا حُلا…  
+        وجودك بحياتي أجمل صدفة صارت لي،  
+        ابتسامتك تسوى الدنيا وما فيها،  
+        ولو كتبت عنك لين آخر عمري ما يكفي.  
+        <br><br>
+        أحبك أكثر مما تتخيلي ❤️
+    </div>
+</div>
+
+<script>
+/* قلوب تمطر */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,200);
+
+/* زر */
+function showLove(){
+    document.getElementById("msg").style.display="block";
+}
+</script>
+
+</body>
+</html>
